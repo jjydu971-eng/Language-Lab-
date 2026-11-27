@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Language Lab V2 – อังกฤษขั้นสูง + จีน ญี่ปุ่น เกาหลี รัสเซีย</title>
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--tx:#1d2330;--mu:#667085;--ac:#6d4aff;--ok:#1a9b5a;--bd:#e3dfd3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13151c;--card:#1e212b;--tx:#eceff4;--mu:#9aa3b5;--ac:#9b84ff;--ok:#3ecf8e;--bd:#2d3342;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13151c;--card:#1e212b;--tx:#eceff4;--mu:#9aa3b5;--ac:#9b84ff;--ok:#3ecf8e;--bd:#2d3342;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Noto Sans Thai",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}h1{font-size:1.5rem;margin:.3em 0}
+.mu{color:var(--mu);font-size:.9rem}.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
+button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:9px 12px;cursor:pointer;text-align:left}
+button:hover{border-color:var(--ac)}.on{background:var(--ac);color:#fff;border-color:var(--ac)}.done{border-color:var(--ok)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0}.tabs button{white-space:nowrap;text-align:center}
+.t{font-size:1.25rem;font-weight:700}.ex{font-style:italic;color:var(--mu)}.row{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.opt{display:block;width:100%;margin:6px 0}.right{border-color:var(--ok)!important}.wrong{border-color:#d9534f!important}
+</style></head><body><main id="app"></main>
+<script>
+const D=s=>s.split("~").map(x=>x.split("|"));
+const C=[
+{k:"en",n:"🇬🇧 English V2",l:"en-US",d:"อังกฤษระดับกลาง–สูง: สำนวน วลีกริยา สแลง และภาษาที่เจ้าของภาษาใช้จริง",ls:[
+["สำนวนที่ใช้ทุกวัน (Idioms)",D("break the ice||ทำลายความอึดอัดตอนเริ่มคุย|Let’s play a quick game to break the ice.~piece of cake||ง่ายมาก|The exam was a piece of cake.~hang in there||อดทนไว้นะ|Hang in there, it gets better.~under the weather||ไม่ค่อยสบาย (เล็กน้อย)|I’m feeling a bit under the weather.~call it a day||พอแค่นี้ เลิกงาน|It’s late, let’s call it a day.")],
+["Phrasal verbs ที่ต้องรู้",D("figure out||หาคำตอบ/คิดออก|I can’t figure out this problem.~run out of||หมด|We’ve run out of milk.~put off||เลื่อนออกไป|Don’t put off your homework.~look forward to||รอคอยด้วยความยินดี|I’m looking forward to the trip.~get along with||เข้ากันได้ดี|She gets along with everyone.")],
+["สแลงและภาษาแชท",D("gonna / wanna||จะ / อยากจะ (พูดย่อ ไม่เป็นทางการ)|I’m gonna grab some food.~lowkey||แอบ ๆ นิดหน่อย|I’m lowkey tired today.~no cap||ไม่โม้ พูดจริง|That movie was amazing, no cap.~hit me up||ติดต่อมาหาฉัน|Hit me up when you’re free.~ghost||หายเงียบไม่ตอบ|He ghosted me after the date.")],
+["ภาษาทำงาน (Business)",D("touch base||ติดต่อคุยอัปเดตสั้น ๆ|Let’s touch base next week.~on the same page||เข้าใจตรงกัน|Are we all on the same page?~follow up||ติดตามผล|I’ll follow up by email.~bandwidth||เวลา/กำลังที่เหลือรับงาน|I don’t have the bandwidth right now.~loop in||ดึงคนเข้าร่วมวงสนทนา|Please loop in the design team.")],
+["ศัพท์ขั้นสูง (Academic)",D("inevitable||หลีกเลี่ยงไม่ได้|Change is inevitable.~reluctant||ไม่เต็มใจ|He was reluctant to speak.~substantial||มาก/มีนัยสำคัญ|A substantial amount of money.~ambiguous||กำกวม ตีความได้หลายทาง|The rule is ambiguous.~thrive||เติบโตงอกงาม|Plants thrive in sunlight.")],
+["แสดงความเห็นและโต้แย้ง",D("to be honest||พูดตามตรง|To be honest, I disagree.~on the other hand||ในอีกด้านหนึ่ง|On the other hand, it’s cheaper.~as far as I’m concerned||ตามความเห็นของฉัน|As far as I’m concerned, it’s fine.~it depends||ขึ้นอยู่กับสถานการณ์|It depends on the price.~I couldn’t agree more||เห็นด้วยอย่างยิ่ง|You’re right, I couldn’t agree more.")],
+["อารมณ์ที่ละเอียดขึ้น",D("overwhelmed||รู้สึกท่วมท้นจนรับไม่ไหว|I’m overwhelmed with work.~thrilled||ตื่นเต้นดีใจมาก|We’re thrilled to see you.~frustrated||หงุดหงิดเพราะติดขัด|I’m frustrated with this app.~relieved||โล่งใจ|I’m so relieved it’s over.~anxious||กังวลใจ|She feels anxious before exams.")],
+["บทสนทนาแบบเจ้าของภาษา",D("no worries||ไม่เป็นไร ไม่ต้องกังวล|Sorry I’m late! – No worries.~my bad||ผมผิดเอง (ไม่เป็นทางการ)|Oops, my bad!~sounds good||ฟังดูดี ตกลง|Dinner at 7? Sounds good.~I’m good||ไม่เป็นไร/พอแล้ว/สบายดี|More coffee? – I’m good, thanks.~catch you later||ไว้เจอกันนะ|Gotta go, catch you later!")]]},
+{k:"zh",n:"🇨🇳 จีน",l:"zh-CN",d:"ภาษาจีนกลางเอาตัวรอด พร้อมพินอิน",ls:[
+["ทักทาย",D("你好|nǐ hǎo|สวัสดี~谢谢|xièxie|ขอบคุณ~对不起|duìbuqǐ|ขอโทษ~再见|zàijiàn|ลาก่อน~我叫…|wǒ jiào…|ฉันชื่อ…")],
+["ร้านอาหาร",D("我要这个|wǒ yào zhège|ฉันเอาอันนี้~好吃|hǎochī|อร่อย~多少钱|duōshao qián|เท่าไร~水|shuǐ|น้ำ~买单|mǎidān|เช็กบิล")],
+["เดินทาง",D("厕所在哪里|cèsuǒ zài nǎlǐ|ห้องน้ำอยู่ไหน~机场|jīchǎng|สนามบิน~地铁|dìtiě|รถไฟใต้ดิน~左转|zuǒ zhuǎn|เลี้ยวซ้าย~我不懂|wǒ bù dǒng|ฉันไม่เข้าใจ")]]},
+{k:"ja",n:"🇯🇵 ญี่ปุ่น",l:"ja-JP",d:"ภาษาญี่ปุ่นเอาตัวรอด พร้อมโรมาจิ",ls:[
+["ทักทาย",D("こんにちは|konnichiwa|สวัสดี~ありがとう|arigatō|ขอบคุณ~すみません|sumimasen|ขอโทษ/ขอเรียก~さようなら|sayōnara|ลาก่อน~はじめまして|hajimemashite|ยินดีที่ได้รู้จัก")],
+["ร้านอาหาร",D("これをください|kore o kudasai|ขออันนี้~おいしい|oishii|อร่อย~いくらですか|ikura desu ka|เท่าไร~水|mizu|น้ำ~お会計|okaikei|เช็กบิล")],
+["เดินทาง",D("トイレはどこですか|toire wa doko desu ka|ห้องน้ำอยู่ไหน~駅|eki|สถานี~空港|kūkō|สนามบิน~左|hidari|ซ้าย~わかりません|wakarimasen|ไม่เข้าใจ")]]},
+{k:"ko",n:"🇰🇷 เกาหลี",l:"ko-KR",d:"ภาษาเกาหลีเอาตัวรอด พร้อมคำอ่านโรมัน",ls:[
+["ทักทาย",D("안녕하세요|annyeonghaseyo|สวัสดี~감사합니다|gamsahamnida|ขอบคุณ~죄송합니다|joesonghamnida|ขอโทษ~안녕히 가세요|annyeonghi gaseyo|ลาก่อน (พูดกับคนที่ไป)~만나서 반갑습니다|mannaseo bangapseumnida|ยินดีที่ได้รู้จัก")],
+["ร้านอาหาร",D("이거 주세요|igeo juseyo|ขออันนี้~맛있어요|masisseoyo|อร่อย~얼마예요|eolmayeyo|เท่าไร~물|mul|น้ำ~계산해 주세요|gyesanhae juseyo|ขอเช็กบิล")],
+["เดินทาง",D("화장실이 어디예요|hwajangsiri eodiyeyo|ห้องน้ำอยู่ไหน~지하철|jihacheol|รถไฟใต้ดิน~공항|gonghang|สนามบิน~왼쪽|oenjjok|ซ้าย~몰라요|mollayo|ไม่รู้")]]},
+{k:"ru",n:"🇷🇺 รัสเซีย",l:"ru-RU",d:"ภาษารัสเซียเอาตัวรอด พร้อมคำอ่าน",ls:[
+["ทักทาย",D("Привет|privet|สวัสดี (กับคนสนิท)~Спасибо|spasibo|ขอบคุณ~Извините|izvinite|ขอโทษ~До свидания|do svidaniya|ลาก่อน~Меня зовут…|menya zovut…|ฉันชื่อ…")],
+["ร้านอาหาร",D("Мне это|mne eto|ขออันนี้~Вкусно|vkusno|อร่อย~Сколько стоит|skolko stoit|ราคาเท่าไร~Вода|voda|น้ำ~Счёт, пожалуйста|schyot, pozhaluysta|ขอบิลหน่อย")],
+["เดินทาง",D("Где туалет|gde tualet|ห้องน้ำอยู่ไหน~Аэропорт|aeroport|สนามบิน~Метро|metro|รถไฟใต้ดิน~Налево|nalevo|ไปทางซ้าย~Я не понимаю|ya ne ponimayu|ฉันไม่เข้าใจ")]]}];
+const app=document.getElementById("app");let S={};
+try{S=JSON.parse(localStorage.getItem("lablv2")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("lablv2",JSON.stringify(S))}catch(e){}};
+const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const say=(t,l)=>{try{const u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const cf=k=>C.find(c=>c.k==k)||C[0];
+function home(k){const c=cf(k);
+ let h=`<h1>🌍 Language Lab V2</h1><p class="mu">ต่อยอดจากพื้นฐาน: ศัพท์ที่ยากขึ้น ตัวอย่างประโยคจริง และภาษาใหม่ 4 ภาษา</p><div class="tabs">${C.map(x=>`<button class="${x.k==c.k?"on":""}" onclick="location.hash='${x.k}'">${x.n}</button>`).join("")}</div>
+ <div class="card"><b>${c.n}</b><br><span class="mu">${c.d}</span></div>`;
+ c.ls.forEach((l,i)=>{const s=S[c.k+"-"+(i+1)];h+=`<button class="${s!=null?"done":""}" style="display:block;width:100%;margin:6px 0" onclick="location.hash='${c.k}-${i+1}'"><span class="mu">บทที่ ${i+1}</span> <b>${l[0]}</b>${s!=null?` ✓ ${s}`:""}</button>`});
+ app.innerHTML=h}
+function lesson(k,n){const c=cf(k),l=c.ls[n-1];if(!l)return home(k);
+ let h=`<button onclick="location.hash='${k}'">← ${c.n}</button><h1>${l[0]}</h1>`;
+ l[1].forEach(([t,r,th,ex])=>h+=`<div class="card"><div class="row"><div><span class="t">${esc(t)}</span>${r?`<br><span class="mu">${esc(r)}</span>`:""}</div><button data-t="${esc(t)}" onclick="say(this.dataset.t,'${c.l}')">🔊</button></div><div class="m">${esc(th)}</div>${ex?`<div class="ex">“${esc(ex)}”</div>`:""}</div>`);
+ h+=`<button onclick="document.querySelectorAll('.m').forEach(x=>x.hidden=!x.hidden)">ซ่อน/แสดงคำแปล (ท่องจำ)</button><h2>ควิซ</h2><div id="quiz"></div>`;
+ app.innerHTML=h;quiz(c,n)}
+function quiz(c,n){const items=c.ls[n-1][1],pool=c.ls.flatMap(x=>x[1]),qs=[...items].sort(()=>Math.random()-.5);let i=0,sc=0;const q=document.getElementById("quiz");
+ const next=()=>{if(i>=qs.length){S[c.k+"-"+n]=Math.max(S[c.k+"-"+n]||0,sc)+"/"+qs.length;save();q.innerHTML=`<div class="card"><b>ได้ ${sc}/${qs.length} ${sc>=qs.length-1?"🎉":"ลองอีกรอบ"}</b><br><br><button class="on" onclick="quiz(cf('${c.k}'),${n})">ทำใหม่</button> ${n<c.ls.length?`<button onclick="location.hash='${c.k}-${n+1}'">บทถัดไป →</button>`:""}</div>`;return}
+  const [t,r,th]=qs[i];const o=[th,...pool.map(x=>x[2]).filter(x=>x!=th).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+  q.innerHTML=`<div class="card"><p class="mu">ข้อ ${i+1}/${qs.length}</p><p class="t">${esc(t)}</p>${o.map(x=>`<button class="opt" data-a="${esc(x)}">${esc(x)}</button>`).join("")}</div>`;
+  q.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{q.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.a==esc(th))x.classList.add("right")});if(b.dataset.a==esc(th))sc++;else b.classList.add("wrong");i++;setTimeout(next,900)})};next()}
+function route(){const m=location.hash.match(/^#([a-z]{2})(?:-(\d+))?$/);m?(m[2]?lesson(m[1],+m[2]):home(m[1])):home();scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+</script></body></html>
